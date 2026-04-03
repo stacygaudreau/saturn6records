@@ -1,10 +1,8 @@
-# jupiterstorm.net
+# saturn6records.com
 
-Website for electronic musician [Jupiter Storm](https://jupiterstorm.net)
+Website for psytrance record label Saturn6 Records(https://saturn6records.com)
 
 Design work by [Papernoise Design](https://www.papernoise.net/)
-
-![Jupiter Storm website preview](/preview.png)
 
 ### Technologies
 - Hugo static site generator
