@@ -13,5 +13,5 @@ tracks: []      # tracklist if not single
 landingPageUrl: 'https://music.jupiterstorm.net/drmpre.OWE'
 ---
 
-This uplifting and euphoric single celebrates transformation and emotional rebirth. It carries the message to let go, move forward, and trust the process of change. So shed the past and open up to new beginnings, just like the lotus flower at every dawn.
+"Dreams" celebrates the wonder and beauty found in everyday nature with a burst of uplifting energy, fitting the time of year where people head back outside to dance under the sun again. All too often, we take for granted the beauty and miraculous order present in nature. Dreams asks listeners to for a moment, instead, take a moment to stop and get lost in the wonder of the world around us.
 

@@ -1,6 +1,6 @@
 baseURL = 'https://saturn6records.com'
 languageCode = 'en-us'
-title = 'Saturn6 Records'
+title = 'Saturn6 Records | Progressive Psytrance Label'
 
 [build]
   [build.buildStats]

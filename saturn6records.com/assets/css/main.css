@@ -112,12 +112,14 @@ p:not(:last-of-type) {
 }
 
 @theme {
-    --font-sans: "Montserrat", sans-serif;
+    --font-sans: "Dense", sans-serif;
     --font-heading: "Montserrat", sans-serif;
     --font-button: "Montserrat", sans-serif;
-    --font-display: "Montserrat", sans-serif;
+    --font-display: "Dense", sans-serif;
+    --font-body: "Dense", sans-serif;
+    --font-light: "Dense-Thin", sans-serif;
     --color-bg-1: #090A15;
-    --color-bg-2: #1B151F;
+    --color-bg-2: #101124;
     --color-bg-3: #2e2435;
     --color-bg-4: #12142b;
     --color-bg-5: #404046;
