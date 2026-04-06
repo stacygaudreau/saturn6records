@@ -3,6 +3,7 @@ type: 'artist'
 date: '2026-04-01T00:00:00-00:00' # publish date
 draft: false
 name: 'Jupiter Storm'
+releaseDate: '2026-04-01T00:00:00-00:00'
 country: 'Canada'
 instaUrl: 'https://instagram.com/jupiterstorm_music'
 beatportUrl: 'https://www.beatport.com/artist/jupiter-storm/1466653'

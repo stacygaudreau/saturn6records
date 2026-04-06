@@ -29,6 +29,11 @@
                         <div class="flex flex-col shadow-sm-hard">
                             <div class="aspect-square bg-bg-3 h-75">
                                 {{/*  mobile: 300px md+: 224px  */}}
+                                {{ if gt (time.AsTime .Params.releaseDate).Unix now.Unix }}
+                                    <div class="absolute bottom-4 left-4 bg-highlight-2 px-2 text-lg opacity-75 rounded-xs font-heading font-bold">
+                                        COMING SOON!
+                                    </div>
+                                {{ end }}
                                 <img {{ with .Resources.GetMatch "images/cover*.*" }} src="{{.RelPermalink}}" {{ end }}  
                                         alt="{{.Title}} album art" srcset="" class="w-full h-full object-cover">
                             </div> 
@@ -75,8 +80,13 @@
                 <div class="flex gap-8 flex-wrap md:flex-nowrap  bg-bg-4 p-4 md:p-6 mx-0 md:mx-8 flex-col md:flex-row md:items-stretch min-h-83">
                     <!-- ARTIST IMAGE -->
                     <div class="flex flex-col self-center md:self-start mt-4 md:mt-0">
-                        <div class="aspect-square bg-bg-3 h-75">
+                        <div class="aspect-square bg-bg-3 h-75 relative">
                             {{/*  mobile: 300px md+: 224px  */}}
+                                {{ if gt (time.AsTime .Params.releaseDate).Unix now.Unix }}
+                                    <div class="absolute bottom-4 left-4 bg-highlight-2 px-2 text-lg opacity-75 rounded-xs font-heading font-bold">
+                                        COMING SOON!
+                                    </div>
+                                {{ end }}
                             <img {{ with .Resources.GetMatch "images/artist*.*" }} src="{{.RelPermalink}}" {{ end }}  
                                     alt="{{ .Params.name }}" srcset="" class="w-full h-full object-cover">
                         </div> 

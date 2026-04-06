@@ -3,6 +3,7 @@ type: 'artist'
 date: '2026-04-02T00:00:00-00:00' # publish date
 draft: false
 name: 'Sonic Arps'
+releaseDate: '2026-05-29T00:00:00-00:00'
 country: 'Hungary'
 instaUrl: 'https://www.instagram.com/sonic.arps'
 beatportUrl: 'https://www.beatport.com/artist/sonic-arps/1314695'
