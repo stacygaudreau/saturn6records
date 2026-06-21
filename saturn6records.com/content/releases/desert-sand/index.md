@@ -10,9 +10,9 @@ remix: false    # true if it is a remix
 remixArtist: '' # name of artist that was remixed
 releaseType: 'single'      # single/EP/LP
 tracks: []      # tracklist if not single
-landingPageUrl: 'https://music.jupiterstorm.net/drmpre.OWE'
+landingPageUrl: 'https://music.jupiterstorm.net/dsand.OWE'
 ---
 
 You find yourself in a desert, the night sky clear and filled with stars. There are soft voices, speaking in a language you don't understand. You look around. The grains of sand sparkle like stars in the sky. How'd you get here? Where are you going? Where did you come from?
 
-This track takes listeners on a journey through an ancient and magical desert, full of magestic beauty and otherworldly sound.
+This track takes listeners on a journey through an ancient and magical desert, filled with ethereal beauty, groovy rhythms and otherworldly sound.

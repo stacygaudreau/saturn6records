@@ -11,7 +11,7 @@ spotifyUrl: 'https://open.spotify.com/artist/4Wz4dayuSlqi2mlNvlNpyv?si=i3aAGD8zQ
 soundcloudUrl: 'https://soundcloud.com/jupiterstorm_psy'
 ---
 
-Jupiter Storm's music is evolving the psytrance genre by fusing modern progressive trance with dance-worthy psytrance energy and rhythmic groove.  His releases pair melodic depth with catchy, explosive arpeggios to form a cinematic story, drawing in listeners from around the world.
+Jupiter Storm's melody-driven and cinematic style is bringing a fresh sound to the psytrance genre. His music blends the emotional storytelling of progressive trance with the hypnotic energy of psytrance, leaning on a world of detailed, immersive atmospheres which draw listeners in.
 
-Behind the project is Montreal's Stacy Gaudreau, who has a technical background developing hardware analog modular synthesizers for the electronic music world, and later, software audio effect plugins. This foundation in electronic circuits, audio science and engineering quietly informs the detail supporting every story.
+Behind the project is Montreal's Stacy Gaudreau, who has a technical background developing electronic circuits for analog modular synthesizers, and later, software audio effect plugins. This foundation in software, audio science and engineering quietly informs the detail supporting his releases.
 
