@@ -1,7 +1,7 @@
 ---
 type: 'artist'
-date: '2026-04-02T00:00:00-00:00' # publish date
-draft: true
+date: '2026-07-13T00:00:00-00:00' # publish date
+draft: false
 name: 'Sonic Arps'
 releaseDate: '2026-05-29T00:00:00-00:00'
 country: 'Hungary'
