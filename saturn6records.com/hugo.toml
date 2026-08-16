@@ -11,6 +11,7 @@ title = 'Saturn6 Records | Progressive Psytrance Label'
   [[build.cachebusters]]
     source = '(postcss|tailwind)\.config\.js'
     target = 'css'
+
 [module]
   [[module.mounts]]
     source = 'assets'
@@ -19,3 +20,7 @@ title = 'Saturn6 Records | Progressive Psytrance Label'
     disableWatch = true
     source = 'hugo_stats.json'
     target = 'assets/notwatching/hugo_stats.json'
+
+[security]
+  [security.exec]
+    allow = ['^dart-sass-embedded$', '^go$', '^npx$', '^postcss$', '^tailwindcss$', '^node$']
