@@ -6,7 +6,7 @@ releaseDate: '2026-09-14T00:00:00-00:00' # release date
 title: 'Horizons'
 artist: 'Flowki' # artist(s)
 contrib: []     # list of contributing artists (if any)
-remix: true    # true if it is a remix
+remix: false   # true if it is a remix
 remixArtist: '' # name of artist that was remixed
 releaseType: 'Single'      # single/EP/LP
 tracks: ['Horizons']      # tracklist if not single

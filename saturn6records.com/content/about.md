@@ -1,5 +1,6 @@
 ---
-render: false
+build:
+  render: never
 titleText: "Too trance for psy, too psy for trance."
 ---
 

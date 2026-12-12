@@ -3,7 +3,7 @@ type: 'release'
 date: '2026-06-21T00:00:00-00:00' # publish date
 draft: false
 releaseDate: '2026-07-06T00:00:00-00:00' # release date
-title: 'Lifeforms' # artist(s)
+title: 'Lifeforms' # track title
 artist: 'Jupiter Storm, Flowki' # artist(s)
 contrib: []     # list of contributing artists (if any)
 remix: false    # true if it is a remix

@@ -6,8 +6,9 @@
         <form class="space-y-8 w-full flex flex-col" action="https://api.web3forms.com/submit" method="POST" id="contact-form">
             <p class="text-center text-xl text-gray-300 font-heading">Looking to collab, remix, or submit a demo of your music? Get in touch.</p>
             <input type="hidden" name="access_key" value="93284507-53db-46ee-93b1-ffddc9960489" />
-            <input type="hidden" name="subject" value="New contact form submission from Saturn6 Records webite" />
+            <input type="hidden" name="subject" value="New contact form submission from Saturn6 Records website" />
             <input type="hidden" name="from_name" value="saturn6records.com" />
+            <input type="hidden" name="redirect" value="{{ "form-submitted/" | absURL }}" />
             <div class="">
                 <label for="email" class=" mb-2 text-lg  text-gray-300 font-bold">Email</label>
                 <input type="email" name="email" id="email" class="shadow-sm border border-gray-600 focus:border-highlight text-white text-md focus:outline-2

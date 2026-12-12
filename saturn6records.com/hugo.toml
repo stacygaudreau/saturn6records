@@ -1,6 +1,12 @@
 baseURL = 'https://saturn6records.com'
-languageCode = 'en-us'
+locale = 'en-us'
 title = 'Saturn6 Records | Progressive Psytrance Label'
+disableKinds = ['taxonomy', 'term', 'RSS']
+enableRobotsTXT = true
+
+[params]
+  siteName = 'Saturn6 Records'      # used in page titles
+  shareImage = '/img/saturn6-records.png' # opengraph image
 
 [build]
   [build.buildStats]
@@ -24,3 +30,13 @@ title = 'Saturn6 Records | Progressive Psytrance Label'
 [security]
   [security.exec]
     allow = ['^dart-sass-embedded$', '^go$', '^npx$', '^postcss$', '^tailwindcss$', '^node$']
+
+# releases/artists are only shown in the lists, so don't build (or put in the sitemap)
+# a page for each one, and only publish the resized images that get used
+[[cascade]]
+  [cascade.target]
+    kind = 'page'
+    path = '{/releases/**,/artists/**}'
+  [cascade.build]
+    render = 'never'
+    publishResources = false

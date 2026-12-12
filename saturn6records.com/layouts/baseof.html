@@ -4,20 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     {{ partial "meta.html" . }}
-    <title>{{ block "title " . }}{{ .Site.Title }}{{ end }}</title>
+    <title>{{ partial "title.html" . }}</title>
     {{ partial "css.html" . }}
 </head>
 <body class="flex flex-col bg-bg-1">
     <!-- BG & GRADIENT-->
+    {{ $bgMobile := (resources.Get "img/s6-illu-sm.png").Process "webp q85" }}
+    {{ $bgDesktop := (resources.Get "img/s6-illu-wide.png").Process "webp q85" }}
     <!-- mobile bg -->
     <div class="block lg:hidden absolute top-0 left-0 w-full h-242 -z-10 bg-top bg-cover bg-no-repeat"
         style="background-image: linear-gradient(to bottom, #090A159a 0%,  rgba(0, 0, 0, 0) 25%,
-                rgba(0, 0, 0, 0) 45%, #090A15 100%), url('/img/s6-illu-sm.png');">
+                rgba(0, 0, 0, 0) 45%, #090A15 100%), url('{{ $bgMobile.RelPermalink }}');">
     </div>
     <!-- desktop bg -->
     <div class="hidden lg:block absolute top-0 left-0 w-full h-220 xl:h-260 -z-10 bg-top bg-cover bg-no-repeat"
     style="background-image: linear-gradient(to bottom, #090A1580 0%, rgba(0, 0, 0, 0) 10%,
-         rgba(0, 0, 0, 0) 30%, #090A15 100%), url('/img/s6-illu-wide.png');">
+         rgba(0, 0, 0, 0) 30%, #090A15 100%), url('{{ $bgDesktop.RelPermalink }}');">
     </div>
     {{ if not .IsHome }}
         <!-- extra dark gradient when not on home page -->
