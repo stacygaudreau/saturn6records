@@ -1,4 +1,4 @@
 ---
 title: 'Releases'
-description: 'Progressive psytrance releases from Saturn6 Records.'
+description: 'Trance releases from Saturn6 Records.'
 ---

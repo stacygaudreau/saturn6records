@@ -1,12 +1,28 @@
 baseURL = 'https://saturn6records.com'
 locale = 'en-us'
-title = 'Saturn6 Records | Progressive Psytrance Label'
+title = 'Saturn6 Records | Trance Music Label From Canada'
 disableKinds = ['taxonomy', 'term', 'RSS']
 enableRobotsTXT = true
 
 [params]
   siteName = 'Saturn6 Records'      # used in page titles
-  shareImage = '/img/saturn6-records.png' # opengraph image
+  # homepage description for google/link previews. %s is filled in with artist names
+  # (see _partials/description.html)
+  description = 'Official site of Saturn6 Records, a Canadian label releasing melodic and uplifting trance from %s.'
+  # label profiles, for google's structured data (_partials/schema.html)
+  profiles = [
+    'https://www.beatport.com/label/saturn6-records/182187',
+    'https://www.instagram.com/saturn6_records',
+  ]
+
+[params.umami]
+  enabled = true
+  # self-hosted umami
+  src = "https://pulse.sat6.io/script.js"
+  websiteId = "2a58d5c7-f717-48bf-a78b-f67d77cb38dc"
+  # (optional settings)
+  # dataDomains = "example.com,www.example.com"
+  # respectDNT = true
 
 [build]
   [build.buildStats]

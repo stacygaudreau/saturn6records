@@ -44,7 +44,7 @@
                         <!-- TITLE/ARTIST/DESCRIPTION -->
                         <div class="">
                             <h2 class="font-heading font-bold text-3xl text-white uppercase">{{ .Title }}</h2>
-                            <h3 class="font-body text-2xl text-gray-400 uppercase">{{ .Params.artist }}</h3>
+                            <h3 class="font-body text-2xl text-gray-400 uppercase">{{ partial "artist_links.html" .Params.artist }}</h3>
                             <div class="text-gray-300 text-2xl/7 mt-4">
                                 {{ .Content }}
                             </div>
@@ -77,7 +77,7 @@
         {{ else if eq .Section "artists" }}
             <!-- ARTIST CARD -->
             {{ range (where .Site.Pages "Type" "artist") }}
-                <div class="flex gap-8 flex-wrap md:flex-nowrap  bg-bg-4 p-4 md:p-6 mx-0 md:mx-8 flex-col md:flex-row md:items-stretch min-h-83">
+                <div id="{{ .File.ContentBaseName }}" class="scroll-mt-8 flex gap-8 flex-wrap md:flex-nowrap  bg-bg-4 p-4 md:p-6 mx-0 md:mx-8 flex-col md:flex-row md:items-stretch min-h-83">
                     <!-- ARTIST IMAGE -->
                     <div class="flex flex-col self-center md:self-start mt-4 md:mt-0">
                         <div class="aspect-square bg-bg-3 h-75 relative">
@@ -103,18 +103,31 @@
                         </div>
                         <!-- SOCIAL ICON ROW -->
                         <div class="flex justify-center gap-8 md:gap-12 flex-wrap items-center m-6 md:m-0 md:mt-6">
-                            <a href="{{ .Params.beatportUrl }}" class="hover:brightness-130">
-                                <img src="/img/i-beatport.svg" alt="Beatport logo" srcset="">
-                            </a>
-                            <a href="{{ .Params.spotifyUrl }}" class="hover:brightness-130">
-                                <img src="/img/i-spotify.svg" alt="Spotify logo" srcset="">
-                            </a>
-                            <a href="{{ .Params.instaUrl }}" class="hover:brightness-130">
-                                <img src="/img/i-insta.svg" alt="Instagram logo" srcset="">
-                            </a>
-                            <a href="{{ .Params.soundcloudUrl }}" class="hover:brightness-130">
-                                <img src="/img/i-soundcloud.svg" alt="Soundcloud logo" srcset="">
-                            </a>
+                            {{ with .Params.websiteUrl }}
+                                <a href="{{ . }}" class="hover:brightness-130">
+                                    <img src="/img/i-web.svg" alt="Official website" srcset="">
+                                </a>
+                            {{ end }}
+                            {{ with .Params.beatportUrl }}
+                                <a href="{{ . }}" class="hover:brightness-130">
+                                    <img src="/img/i-beatport.svg" alt="Beatport logo" srcset="">
+                                </a>
+                            {{ end }}
+                            {{ with .Params.spotifyUrl }}
+                                <a href="{{ . }}" class="hover:brightness-130">
+                                    <img src="/img/i-spotify.svg" alt="Spotify logo" srcset="">
+                                </a>
+                            {{ end }}
+                            {{ with .Params.instaUrl }}
+                                <a href="{{ . }}" class="hover:brightness-130">
+                                    <img src="/img/i-insta.svg" alt="Instagram logo" srcset="">
+                                </a>
+                            {{ end }}
+                            {{ with .Params.soundcloudUrl }}
+                                <a href="{{ . }}" class="hover:brightness-130">
+                                    <img src="/img/i-soundcloud.svg" alt="Soundcloud logo" srcset="">
+                                </a>
+                            {{ end }}
                         </div>
                     </section>
                 </div>

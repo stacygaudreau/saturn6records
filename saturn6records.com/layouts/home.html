@@ -2,16 +2,18 @@
 <!-- HERO CONTENT -->
 <header class="flex flex-col items-center ">
     <!-- LOGO -->
-    <a href="/" aria-label="Saturn6" class="mt-24 md:mt-32 mx-4 w-64 md:w-62 lg:w-70">
-        <img src="/img/logo.svg" alt="Saturn6 Records" class="w-full h-auto select-none">
-    </a>
+    <h1 class="mt-24 md:mt-32 mx-4 w-64 md:w-62 lg:w-70">
+        <a href="/" aria-label="Saturn6 Records">
+            <img src="/img/logo.svg" alt="Saturn6 Records" class="w-full h-auto select-none">
+        </a>
+    </h1>
 </header>
 <!-- LISTEN NOW - MUSIC PREVIEWS -->
 {{ partial "release_previews.html" . }}
 <!-- ABOUT -->
 <section class="mt-8 flex flex-col items-center" id="about">
     {{ with .Site.GetPage "about.md" }}
-        <h1 class="text-4xl font-heading pt-8 text-white font-bold uppercase text-center select-none">{{ .Params.titleText | safeHTML }}</h1>
+        <h2 class="text-4xl font-heading pt-8 text-white font-bold uppercase text-center select-none">{{ .Params.titleText | safeHTML }}</h2>
     <div class="max-w-225 font-heading text-xl text-gray-300 mt-4 mb-8 text-center mx-8">
         {{ .Content }}
     </div>

@@ -1,7 +1,9 @@
 ---
 build:
   render: never
-titleText: "Too trance for psy, too psy for trance."
+titleText: "Trance music with melody, from the Frozen North."
 ---
 
-Saturn6 is home to progressive psytrance artists who straddle the line between melodic and classic trance music, and progressive psytrance. Based out of Canada, the label represents artists from around the world.
+Founded in 2025, the Saturn6 imprint emerges from the long, cold Canadian winters as a home for the warmer side of trance music. With an artist roster from around the globe, the label's taste could be described as progressive, without forgetting the past.
+
+Genres evolve, but **melody never dies**.

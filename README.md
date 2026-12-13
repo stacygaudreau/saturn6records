@@ -1,6 +1,6 @@
 # saturn6records.com
 
-Website for psytrance record label [Saturn6 Records](https://saturn6records.com)
+Website for trance record label [Saturn6 Records](https://saturn6records.com)
 
 Design work by [Papernoise Design](https://www.papernoise.net/)
 

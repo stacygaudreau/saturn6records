@@ -1,0 +1,11 @@
+{{- /* a page's own description, or the site one with artist names filled in:
+       jupiter storm, then the 6 most recently added artists */ -}}
+{{- $description := .Description -}}
+{{- if not $description -}}
+  {{- $names := slice "Jupiter Storm" -}}
+  {{- range first 6 (where (where site.Pages.ByDate.Reverse "Type" "artist") "Params.name" "ne" "Jupiter Storm") -}}
+    {{- $names = $names | append .Params.name -}}
+  {{- end -}}
+  {{- $description = printf site.Params.description (delimit $names ", " " and ") -}}
+{{- end -}}
+{{- return $description -}}

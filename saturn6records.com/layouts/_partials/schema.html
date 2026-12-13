@@ -1,0 +1,27 @@
+{{- /* structured data: tells google who the label and its artists are */ -}}
+{{- $label := dict "@type" "Organization" "@id" (printf "%s#label" site.Home.Permalink) "name" site.Params.siteName "url" site.Home.Permalink -}}
+{{- $graph := slice -}}
+{{- if .IsHome -}}
+  {{- $label = merge $label (dict
+    "description" (partial "description.html" .)
+    "disambiguatingDescription" "Canadian trance music record label"
+    "logo" ("apple-touch-icon.png" | absURL)
+    "foundingDate" "2025"
+    "address" (dict "@type" "PostalAddress" "addressCountry" "CA")
+    "sameAs" site.Params.profiles) -}}
+  {{- $graph = slice $label (dict "@type" "WebSite" "name" site.Params.siteName "url" site.Home.Permalink "publisher" (dict "@id" (index $label "@id"))) -}}
+{{- else if and (eq .Kind "section") (eq .Section "artists") -}}
+  {{- range where site.Pages "Type" "artist" -}}
+    {{- $artist := dict "@type" "MusicGroup" "name" .Params.name "description" (.Content | plainify | htmlUnescape | strings.TrimSpace) -}}
+    {{- with .Params.websiteUrl }}{{ $artist = merge $artist (dict "@id" (printf "%s/#artist" .) "url" (printf "%s/" .)) }}{{ end -}}
+    {{- $links := slice -}}
+    {{- range slice .Params.spotifyUrl .Params.beatportUrl .Params.soundcloudUrl .Params.instaUrl -}}
+      {{- with . }}{{ $links = $links | append (index (split . "?") 0) }}{{ end -}}
+    {{- end -}}
+    {{- with $links }}{{ $artist = merge $artist (dict "sameAs" .) }}{{ end -}}
+    {{- $graph = $graph | append $artist -}}
+  {{- end -}}
+{{- end -}}
+{{- with $graph -}}
+<script type="application/ld+json">{{ dict "@context" "https://schema.org" "@graph" . | jsonify | safeJS }}</script>
+{{- end -}}

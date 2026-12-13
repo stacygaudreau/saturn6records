@@ -5,13 +5,13 @@ draft: false
 name: 'Jupiter Storm'
 releaseDate: '2026-04-01T00:00:00-00:00'
 country: 'Canada'
+websiteUrl: 'https://jupiterstorm.net'
 instaUrl: 'https://instagram.com/jupiterstorm_music'
 beatportUrl: 'https://www.beatport.com/artist/jupiter-storm/1466653'
 spotifyUrl: 'https://open.spotify.com/artist/4Wz4dayuSlqi2mlNvlNpyv?si=i3aAGD8zQdmEU2SlhNE7zw'
 soundcloudUrl: 'https://soundcloud.com/jupiterstorm_psy'
 ---
 
-Jupiter Storm's melody-driven and cinematic style is bringing a fresh sound to the psytrance genre. His music blends the emotional storytelling of progressive trance with the hypnotic energy of psytrance, leaning on a world of detailed, immersive atmospheres which draw listeners in.
+Jupiter Storm's melody-centric and cinematic style is bringing a fresh sound to the trance genre. Blending the emotionally-driven and uplifting sound of progressive and classic trance, with a dash of the hypnotic energy found in psytrance, his music is styled by a world of immersive atmosphere and storytelling.
 
-Behind the project is Montreal's Stacy Gaudreau, who has a technical background developing electronic circuits for analog modular synthesizers, and later, software audio effect plugins. This foundation in software, audio science and engineering quietly informs the detail supporting his releases.
-
+Behind the project is Montreal's Stacy Gaudreau, who has a professional background in the design and engineering of analog hardware synthesizers and software audio effects plugins. Having left the world of hardware development behind, his creative energy has turned entirely to bringing Jupiter Storm's sound to dance music and the world festival stage.
