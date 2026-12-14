@@ -1,42 +1,42 @@
 <section class="mt-16 flex flex-col items-center" id="contact">
     <header class="flex gap-4 md:gap-8 pt-8 justify-center items-center font-heading">
-        <h2 class="text-4xl font-heading pt-8 text-white font-bold uppercase text-center select-none">Submit Demo / Contact</h2>
+        <h2 class="text-4xl md:text-[2.7rem] font-heading pt-8 text-white font-bold uppercase text-center select-none">Submit Demo / Contact</h2>
     </header>
-    <div class="max-w-225 flex flex-col grow items-center justify-center gap-12 mt-8 mb-8 mx-4 sm:mx-16 font-heading">
+    <div class="max-w-225 flex flex-col grow items-center justify-center gap-12 mt-8 mb-8 mx-4 sm:mx-16">
         <form class="space-y-8 w-full flex flex-col" action="https://api.web3forms.com/submit" method="POST" id="contact-form">
-            <p class="text-center text-xl text-gray-300 font-heading">Looking to collab, remix, or submit a demo of your music? Get in touch.</p>
+            <p class="text-center text-[1.625rem]/8 md:text-3xl/9 tracking-[0.0125em] text-ink">Looking to collab, remix, or submit a demo of your music? Get in touch.</p>
             <input type="hidden" name="access_key" value="93284507-53db-46ee-93b1-ffddc9960489" />
             <input type="hidden" name="subject" value="New contact form submission from Saturn6 Records website" />
             <input type="hidden" name="from_name" value="saturn6records.com" />
             <input type="hidden" name="redirect" value="{{ "form-submitted/" | absURL }}" />
             <div class="">
-                <label for="email" class=" mb-2 text-lg  text-gray-300 font-bold">Email</label>
-                <input type="email" name="email" id="email" class="shadow-sm border border-gray-600 focus:border-highlight text-white text-md focus:outline-2
+                <label for="email" class=" mb-2 text-2xl leading-tight tracking-[0.0125em] text-white">Email</label>
+                <input type="email" name="email" id="email" class="shadow-sm border border-gray-600 focus:border-highlight text-white text-xl md:text-[1.375rem] leading-tight tracking-[0.0125em] focus:outline-2
                           w-full p-2.5 bg-bg-4 placeholder-gray-400 shadow-sm-light"
                          placeholder="Your email address" required>
             </div>
             <div class="">
-                <label for="name" class=" mb-2 text-lg text-gray-300 font-bold">Name</label>
-                <input type="text" name="name" id="name" class="shadow-sm  border border-gray-600 focus:border-highlight text-white text-md focus:outline-2
+                <label for="name" class=" mb-2 text-2xl leading-tight tracking-[0.0125em] text-white">Name</label>
+                <input type="text" name="name" id="name" class="shadow-sm  border border-gray-600 focus:border-highlight text-white text-xl md:text-[1.375rem] leading-tight tracking-[0.0125em] focus:outline-2
                              w-full p-2.5 bg-bg-4 placeholder-gray-400 shadow-sm-light" placeholder="Your name" required>
             </div>
             <div class="">
-                <label for="subject" class=" mb-2 text-lg  text-gray-300 font-bold">Subject</label>
-                <input type="text" id="subject" name="message_subject" class="p-3 w-full text-md 
+                <label for="subject" class=" mb-2 text-2xl leading-tight tracking-[0.0125em] text-white">Subject</label>
+                <input type="text" id="subject" name="message_subject" class="p-3 w-full text-xl md:text-[1.375rem] leading-tight tracking-[0.0125em] 
                     border border-gray-600 focus:border-highlight focus:outline-1 shadow-sm bg-bg-4  placeholder-gray-400 
                     text-white shadow-sm-light" placeholder="Subject line" required>
             </div>
             <div class="">
-                <label for="message" class=" mb-2 text-lg  text-gray-300 font-bold">Message</label>
-                <textarea id="message" name="message" rows="6" class="p-2.5 w-full text-md  shadow-sm 
+                <label for="message" class=" mb-2 text-2xl leading-tight tracking-[0.0125em] text-white">Message</label>
+                <textarea id="message" name="message" rows="6" class="p-2.5 w-full text-xl md:text-[1.375rem] leading-tight tracking-[0.0125em]  shadow-sm 
                     border border-gray-600 focus:border-highlight focus:outline-1 bg-bg-4 placeholder-gray-400 text-white" 
                     placeholder="Write your message..."></textarea>
             </div>
-            <div class="h-captcha self-center mt-2" data-captcha="true"></div>
+            <div class="h-captcha w-full flex justify-center mt-2" data-captcha="true"></div>
             <div class="mt-2 self-center">
                 <div class="shadow-sm-hard">
-                    <button type="submit" class="inline-block px-6 py-3 w-50 font-bold
-                            bg-highlight hover:bg-highlight-2 transition btn-trapezoid font-button text-2xl uppercase" >
+                    <button type="submit" class="inline-block px-6 py-3 w-50 lg:w-60 font-bold
+                            bg-highlight hover:bg-highlight-2 transition btn-trapezoid font-button text-2xl lg:text-3xl uppercase" >
                         Send
                     </button>
                 </div>

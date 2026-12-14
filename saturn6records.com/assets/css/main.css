@@ -18,6 +18,44 @@
     src: url("/fonts/Dense-Thin.ttf") format("truetype");
 }
 
+/* names in italics (_Name_ in markdown) in dense body text (.dense-text) show heavier instead: dense has no
+   italic. its only file here is regular, declared above as covering bold too, so this second family (the
+   same file, as regular only) lets the browser make a bold from it for these names alone */
+@font-face {
+    font-family: Dense-Em;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("/fonts/Dense-Regular.otf") format("opentype");
+}
+
+.dense-text em {
+    font-family: Dense-Em, sans-serif;
+    font-weight: 700;
+    font-style: normal;
+    /* a touch dimmer than the text around it, so the bold reads less heavy: change the % to tune it */
+    color: color-mix(in oklab, currentColor 85%, transparent);
+}
+
+/* a subtle starfield over the whole page, behind the content (baseof.html): two tiled layers of tiny, softly
+   blurred stars, the bigger ones with a faint halo (static/img, two tile sizes so the repeat doesn't show) over a few faint nebula glows in the brand colours
+   (plum, indigo, violet, a trace of the sand highlight), placed down the page. it fades in below the hero so
+   the illustration stays clean */
+.starfield {
+    background-image:
+        url("/img/stars-a.svg"),
+        url("/img/stars-b.svg"),
+        radial-gradient(ellipse 60% 1000px at 12% 28%, rgb(70 32 58 / 0.25), transparent 70%),
+        radial-gradient(ellipse 55% 1100px at 90% 52%, rgb(22 28 84 / 0.22), transparent 70%),
+        radial-gradient(ellipse 50% 800px at 55% 75%, rgb(214 177 142 / 0.025), transparent 70%),
+        radial-gradient(ellipse 65% 1000px at 18% 92%, rgb(46 26 78 / 0.2), transparent 70%);
+    background-size: 600px 600px, 900px 900px, auto, auto, auto, auto;
+    background-repeat: repeat, repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+    /* the stars and glows together, dimmed: lower for a darker page */
+    opacity: 0.85;
+    mask-image: linear-gradient(to bottom, transparent 0, transparent 35svh, black 95svh);
+}
+
 .btn-trapezoid {
     position: relative;
     display: inline-block;
@@ -68,6 +106,33 @@ button {
     }
 }
 
+/* the hero (background illustration, logo, and the gap down to the first content) is laid out for
+   screens at least 1000px tall. on shorter screens it shrinks with the screen height, so the content
+   under it starts higher up where it can be seen. .hero-scale scales the tailwind size/spacing
+   classes (mt-24, w-64, h-242...) of an element and its children */
+:root {
+    --hero-px: min(1px, 100svh / 1000);
+}
+
+.hero-scale {
+    --spacing: calc(var(--hero-px) * 4);
+}
+
+/* a small white glow around/behind text */
+@utility text-glow {
+    text-shadow: 0 0 3.1px rgb(255 255 255 / 0.37);
+}
+
+/* a stronger glow, for smaller text where text-glow barely shows */
+@utility text-glow-strong {
+    text-shadow: 0 0 6px rgb(255 255 255 / 0.5);
+}
+
+/* back to normal spacing, for content inside a .hero-scale element that shouldn't shrink */
+.hero-unscale {
+    --spacing: 0.25rem;
+}
+
 p:not(:last-of-type) {
     margin-bottom: .75rem;
 }
@@ -88,5 +153,7 @@ p:not(:last-of-type) {
     --color-highlight-2: #fcddc1;
     --color-highlight-dark: #46203A;
     --color-off-white: #D9D9D9;
+    /* bright, cool white for featured body text (the about text) */
+    --color-ink: #E9ECFA;
 }
 

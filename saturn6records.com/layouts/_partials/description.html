@@ -1,11 +1,34 @@
-{{- /* a page's own description, or the site one with artist names filled in:
-       jupiter storm, then the 6 most recently added artists */ -}}
+{{- /* a page's own description, or one made from its details: a release's or artist's from its text, the
+       releases/artists lists' and the homepage's from the current artists, newest first (up to 6) */ -}}
 {{- $description := .Description -}}
+{{- $artists := first 6 (where site.Pages.ByDate.Reverse "Type" "artist") -}}
+{{- $names := slice -}}
+{{- range $artists }}{{ $names = $names | append .Params.name }}{{ end -}}
+{{- $names = delimit $names ", " " and " -}}
+{{- if and (not $description) (eq .Type "release") -}}
+  {{- $type := partial "release_type.html" . -}}
+  {{- $intro := printf "%s by %s. %s on %s." (partial "release_name.html" .) (partial "release_artists.html" .) $type site.Params.siteName -}}
+  {{- $text := .Content | plainify | htmlUnescape | strings.TrimSpace -}}
+  {{- $description = printf "%s %s" $intro $text | replaceRE `\s+` " " | truncate 160 -}}
+{{- end -}}
+{{- if and (not $description) .IsPage (eq .Type "artist") -}}
+  {{- $intro := printf "%s, a featured artist on %s." .Params.name site.Params.siteName -}}
+  {{- with .Params.country }}{{ $intro = printf "%s, a featured artist from %s on %s." $.Params.name . site.Params.siteName }}{{ end -}}
+  {{- $text := .Content | plainify | htmlUnescape | strings.TrimSpace -}}
+  {{- $description = printf "%s %s" $intro $text | replaceRE `\s+` " " | truncate 160 -}}
+{{- end -}}
+{{- if and (not $description) (eq .Kind "section") (eq .Section "artists") -}}
+  {{- $countries := slice -}}
+  {{- range $artists }}{{ with .Params.country }}{{ $countries = $countries | append . }}{{ end }}{{ end -}}
+  {{- $description = printf "The artists of %s: %s, from %s." site.Params.siteName $names (delimit (uniq $countries) ", " " and ") | truncate 160 -}}
+{{- end -}}
+{{- if and (not $description) (eq .Kind "section") (eq .Section "releases") -}}
+  {{- $plurals := dict "Single" "singles" "EP" "EPs" "Album" "albums" -}}
+  {{- $types := slice -}}
+  {{- range where site.Pages "Type" "release" }}{{ $types = $types | append (index $plurals (partial "release_type.html" .)) }}{{ end -}}
+  {{- $description = printf "Every release from %s, the Canadian trance label: %s from %s, newest first." site.Params.siteName (delimit (uniq $types) ", " " and ") $names | truncate 160 -}}
+{{- end -}}
 {{- if not $description -}}
-  {{- $names := slice "Jupiter Storm" -}}
-  {{- range first 6 (where (where site.Pages.ByDate.Reverse "Type" "artist") "Params.name" "ne" "Jupiter Storm") -}}
-    {{- $names = $names | append .Params.name -}}
-  {{- end -}}
-  {{- $description = printf site.Params.description (delimit $names ", " " and ") -}}
+  {{- $description = printf site.Params.description $names -}}
 {{- end -}}
 {{- return $description -}}

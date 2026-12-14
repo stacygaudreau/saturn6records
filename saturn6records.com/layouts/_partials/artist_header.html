@@ -1,0 +1,12 @@
+{{- /* the "artist header": the artist's name, with their country below it in the release header's credit
+       style (between the dotted glyphs). styled like the release header (release_header.html) */ -}}
+<header class="artist-header hero-unscale flex flex-col items-center font-heading">
+    <h1 class="artist-header-name text-[2.7rem] md:text-6xl lg:text-7xl font-semibold leading-none tracking-widest text-white text-glow uppercase text-balance text-center">{{ .Params.name }}</h1>
+    {{ with .Params.country }}
+        <p class="artist-header-country mt-2.5 md:mt-3.5 lg:mt-4 flex items-center gap-[0.5em] font-body font-bold text-lg md:text-2xl lg:text-4xl leading-none tracking-[0.27em] text-white text-glow uppercase">
+            {{- partial "release_header_glyph.html" "left" -}}
+            <span>{{ . }}</span>
+            {{- partial "release_header_glyph.html" "right" -}}
+        </p>
+    {{ end }}
+</header>

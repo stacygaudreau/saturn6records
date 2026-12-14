@@ -13,6 +13,6 @@ soundcloudUrl: ''
 
 LOANA is the artistic project of Argentine singer and songwriter Loana Ponton. Her distinctive voice moves between soulful and ethereal expression, finding its way onto dancefloors around the world since 2020.
 
-Her first credits came with Deedak’s Keeping Chaos Alive EP, followed by “Task One” from his Dark Heaven EP on Replicate Records. In 2026, she released Open Your Eyes, an EP in collaboration with trance artist Jupiter Storm, on Canada’s Saturn6 Records.
+Her first credits came with Deedak’s _Keeping Chaos Alive_ EP, followed by _Task One_ from his _Dark Heaven_ EP on Replicate Records. In 2026, she released _Open Your Eyes_, an EP in collaboration with trance artist Jupiter Storm, on Canada’s Saturn6 Records.
 
-Alongside her own releases, including “Too Late,” “Hold On Tight” and “Intertwined,” LOANA has become the main guest vocalist for Argentine band Detrás de los Sentidos. Her contributions include a string of singles, among them the hit “Pasatiempo,” released under Núcleo Records
+Alongside her own releases, including _Too Late_, _Hold On Tight_ and _Intertwined_, LOANA has become the main guest vocalist for Argentine band Detrás de los Sentidos. Her contributions include a string of singles, among them the hit _Pasatiempo_, released under Núcleo Records

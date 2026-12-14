@@ -3,12 +3,12 @@ type: 'release'
 date: '{{ .Date }}' # publish date
 draft: true 
 releaseDate: '{{ .Date }}' # release date
-title: '{{ replace .File.ContentBaseName "-" " " | title }}' # track title
-artist: '' # artist(s)
-contrib: []     # list of contributing artists (if any)
-remix: false    # true if it is a remix
-remixArtist: '' # name of artist that was remixed
+title: '{{ replace .File.ContentBaseName "-" " " | title }}' # track name, without any remix/featuring credit
+baseArtists: [] # original artist(s)
+featuredArtist: '' # featured artist, for a "featuring" release (shown as FEATURING <ARTIST>)
+remixArtist: '' # remix artist, for a remix (shown as <ARTIST> REMIX)
 releaseType: 'single'      # single/EP/LP
+catalogNumber: 'SAT6-' # catalogue number: SAT6- and 3 digits, e.g. SAT6-008
 tracks: []      # tracklist if not single
 landingPageUrl: '' # release landing page link
 ---

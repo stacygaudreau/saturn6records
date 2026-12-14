@@ -2,8 +2,8 @@
 <!-- HERO CONTENT -->
 <header class="flex flex-col items-center ">
     <!-- LOGO -->
-    <h1 class="mt-24 md:mt-32 mx-4 w-64 md:w-62 lg:w-70">
-        <a href="/" aria-label="Saturn6 Records">
+    <h1 class="hero-scale mt-24 md:mt-32 mx-4 w-64 md:w-62 lg:w-70">
+        <a href="/" id="heroLogo" aria-label="Saturn6 Records">
             <img src="/img/logo.svg" alt="Saturn6 Records" class="w-full h-auto select-none">
         </a>
     </h1>
@@ -11,10 +11,15 @@
 <!-- LISTEN NOW - MUSIC PREVIEWS -->
 {{ partial "release_previews.html" . }}
 <!-- ABOUT -->
-<section class="mt-8 flex flex-col items-center" id="about">
+{{/*  the text no wider than 720px, like an artist page's bio. side padding only below md: from there, main's
+      margin is enough  */}}
+<section class="w-full max-w-280 mx-auto px-4 sm:px-16 md:px-0 mt-8 flex flex-col items-center" id="about">
     {{ with .Site.GetPage "about.md" }}
-        <h2 class="text-4xl font-heading pt-8 text-white font-bold uppercase text-center select-none">{{ .Params.titleText | safeHTML }}</h2>
-    <div class="max-w-225 font-heading text-xl text-gray-300 mt-4 mb-8 text-center mx-8">
+        {{/*  the about title is a sentence, so it's set as a small, widely spaced kicker above the text rather than
+          a big section heading  */}}
+        <h2 class="max-w-180 text-balance text-lg md:text-2xl font-heading font-semibold leading-snug tracking-[0.2em] pt-8 text-white text-glow-strong uppercase text-center select-none">{{ .Params.titleText | safeHTML }}</h2>
+    {{/*  featured body text: larger, more open and brighter than the rest of the body text  */}}
+    <div class="dense-text max-w-180 text-[1.625rem] leading-[1.25] md:text-4xl md:leading-snug tracking-[0.0125em] space-y-8 md:space-y-12 text-ink mt-12 mb-8 text-center">
         {{ .Content }}
     </div>
     {{ end }}

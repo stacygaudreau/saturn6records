@@ -1,24 +1,14 @@
-
 {{ define "main" }}
-<!-- HERO CONTENT -->
-<header class="flex flex-col items-center ">
-    <!-- LOGO -->
-    <a href="/" aria-label="Saturn6 Records" class="mt-48 md:mt-32 mx-4 w-50 md:w-96 lg:w-124">
-        <img src="/img/sg-logo-white.svg" alt="Saturn6 Records" class="w-full h-auto select-none">
-    </a>
-</header>
-<!-- LIST OF RELEASES/ARTISTS -->
-<section class="mt-16 md:mt-12 lg:mt-24 max-w-280">
-    <header class="flex gap-4 md:gap-8 sm:pt-8 justify-center items-center font-heading">
-        <h1 class="text-5xl font-bold sm:text-6xl text-white uppercase text-center select-none">
+<!-- FORM SUBMITTED (after the contact form): title and message, spaced like the releases/artists titles and their
+     intro text -->
+<section class="max-w-280">
+    <header class="hero-scale pt-[54px] md:pt-[66px] mt-34 md:mt-22 mb-16 flex flex-col justify-center items-center font-heading">
+        <h1 class="text-5xl font-bold sm:text-6xl md:text-7xl text-white uppercase text-center select-none">
             {{ .Params.titleText }}
         </h1>
-    </header>
-    <div class="mt-16 md:mt-8 flex flex-col gap-8">
-        <h2 class="text-xl text-white text-center font-heading font-bold mb-16">
+        <div class="dense-text max-w-180 px-4 sm:px-16 md:px-0 mt-14 text-[1.625rem] leading-[1.25] md:text-4xl md:leading-snug tracking-[0.0125em] text-ink text-center">
             {{ .Content }}
-        </h2>
-    </div>
+        </div>
+    </header>
 </section>
-<!-- MEDIA FEED -->
 {{ end }}

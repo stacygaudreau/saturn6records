@@ -1,0 +1,8 @@
+{{- /* an artist's MusicGroup for structured data, by name; identified by their own website if we know it,
+       and linked to their page here */ -}}
+{{- $artist := dict "@type" "MusicGroup" "name" . -}}
+{{- with index (where (where site.Pages "Type" "artist") "Params.name" .) 0 -}}
+  {{- $artist = merge $artist (dict "@id" (printf "%s#artist" .Permalink) "url" .Permalink) -}}
+  {{- with .Params.websiteUrl }}{{ $artist = merge $artist (dict "@id" (printf "%s/#artist" .)) }}{{ end -}}
+{{- end -}}
+{{- return $artist -}}

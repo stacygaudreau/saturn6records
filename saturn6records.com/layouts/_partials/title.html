@@ -5,4 +5,10 @@
 {{- if eq .Kind "404" -}}
   {{- $title = "Page Not Found" -}}
 {{- end -}}
+{{- if and .IsPage (eq .Type "artist") -}}
+  {{- $title = printf "%s – Featured Artist" .Params.name -}}
+{{- end -}}
+{{- if eq .Type "release" -}}
+  {{- $title = printf "%s by %s" (partial "release_name.html" .) (partial "release_artists.html" .) -}}
+{{- end -}}
 {{- return printf "%s | %s" $title .Site.Params.siteName -}}

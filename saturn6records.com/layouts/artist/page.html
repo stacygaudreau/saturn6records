@@ -1,0 +1,61 @@
+{{ define "main" }}
+{{/*  an artist's page, built like a release page (release/page.html): the artist header in the hero, their
+      photo where a release's cover sits, then their links, bio, and the releases they're credited on  */}}
+<!-- ARTIST -->
+<article class="max-w-280 mx-auto px-4 sm:px-16 lg:px-0 flex flex-col items-center text-center">
+    {{/*  the artist header (name and country: two lines, like a solo release's header), centred in the space
+          between the nav and the photo. pt clears the visible nav; see release/page.html  */}}
+    <div class="hero-scale pt-[49px] md:pt-[61px] w-full">
+        <div class="min-h-85 md:min-h-74 lg:min-h-76 py-13 flex flex-col justify-center items-center">
+            {{ partial "artist_header.html" . }}
+        </div>
+    </div>
+    <!-- PHOTO: its bottom margin (plus the artist bio heading's 64px of padding) makes 80px to that heading,
+         like the socials and releases sections below -->
+    <div class="mb-4 w-full max-w-110 flex flex-col items-start">
+        <div class="w-full shadow-sm-hard">
+            <div class="aspect-square bg-bg-3 relative">
+                {{ partial "coming_soon_badge.html" .Params.releaseDate }}
+                {{ partial "card_img.html" (dict "page" . "match" "images/artist*.*" "alt" .Params.name "size" 880 "loading" "eager") }}
+            </div>
+        </div>
+    </div>
+    <!-- ARTIST BIO: the bio under its own heading, spaced like the socials section (48px from heading to text) -->
+    <section class="w-full flex flex-col items-center">
+        {{ partial "section_heading.html" "Artist Bio" }}
+        <div class="dense-text mt-12 max-w-180 text-2xl leading-[1.25] md:text-[2rem] md:leading-[1.3] tracking-[0.0125em] space-y-6 md:space-y-10 text-ink">
+            {{ .Content }}
+        </div>
+    </section>
+    <!-- SOCIALS: spaced like the releases section below it: 80px from the bio to the heading's text (mt-4 + the
+         heading's 64px of padding), then 48px to the icons, like follow & stream's heading and icons -->
+    <section class="w-full mt-4 flex flex-col items-center">
+        {{ partial "section_heading.html" "Socials" }}
+        {{ partial "artist_socials.html" (dict "page" . "class" "mt-12") }}
+    </section>
+</article>
+<!-- RELEASES: every release the artist is credited on (base, featured or remix), newest first -->
+{{ $name := .Params.name }}
+{{ $releases := slice }}
+{{ range where .Site.Pages "Type" "release" }}
+    {{ if in (partial "release_all_artists.html" .) $name }}
+        {{ $releases = $releases | append . }}
+    {{ end }}
+{{ end }}
+{{ with $releases }}
+    {{/*  a special case: half a usual section's space above it, 80px from the socials icons to the heading's text
+          (mt-4 + the heading's 64px of padding).
+          inside, 48px between the heading, the releases and the button, like follow & stream's heading and icons.
+          the heading is the artist's name made possessive: "TekWan’s Releases", but "Sonic Arps’ Releases"  */}}
+    {{ $possessive := cond (strings.HasSuffix (lower $name) "s") (printf "%s’" $name) (printf "%s’s" $name) }}
+    <section class="mt-4 max-w-280 mx-auto">
+        {{ partial "section_heading.html" (printf "%s Releases" $possessive) }}
+        <div class="flex flex-wrap gap-8 sm:gap-10 items-start justify-center py-12">
+            {{ range . }}
+                {{ partial "release_tile.html" (dict "page" . "label" true) }}
+            {{ end }}
+        </div>
+        {{ partial "all_releases_btn.html" (dict "margin" "mb-16" "href" "/artists" "text" "All Artists") }}
+    </section>
+{{ end }}
+{{ end }}

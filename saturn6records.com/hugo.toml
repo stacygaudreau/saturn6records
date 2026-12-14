@@ -3,6 +3,10 @@ locale = 'en-us'
 title = 'Saturn6 Records | Trance Music Label From Canada'
 disableKinds = ['taxonomy', 'term', 'RSS']
 enableRobotsTXT = true
+# sitemap <lastmod> dates come from each page's last git commit, so search engines see when a page changed
+enableGitInfo = true
+[frontmatter]
+  lastmod = [':git', 'lastmod', 'date']
 
 [params]
   siteName = 'Saturn6 Records'      # used in page titles
@@ -45,14 +49,20 @@ enableRobotsTXT = true
 
 [security]
   [security.exec]
-    allow = ['^dart-sass-embedded$', '^go$', '^npx$', '^postcss$', '^tailwindcss$', '^node$']
+    allow = ['^dart-sass-embedded$', '^go$', '^npx$', '^postcss$', '^tailwindcss$', '^node$', '^git$']
 
-# releases/artists are only shown in the lists, so don't build (or put in the sitemap)
-# a page for each one, and only publish the resized images that get used
+# releases have their own pages, but only publish the resized images that get used
 [[cascade]]
   [cascade.target]
     kind = 'page'
-    path = '{/releases/**,/artists/**}'
+    path = '/releases/**'
   [cascade.build]
-    render = 'never'
+    publishResources = false
+
+# artists have their own pages too, but only publish the resized images that get used
+[[cascade]]
+  [cascade.target]
+    kind = 'page'
+    path = '/artists/**'
+  [cascade.build]
     publishResources = false

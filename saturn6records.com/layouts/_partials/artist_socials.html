@@ -1,0 +1,31 @@
+{{- /* an artist's link icons (their own website, then streaming and social profiles), centred.
+       usage: partial "artist_socials.html" (dict "page" . "class" "...") */ -}}
+{{ with .page.Params }}
+<div class="flex justify-center gap-8 md:gap-12 flex-wrap items-center {{ $.class }}">
+    {{ with .websiteUrl }}
+        <a href="{{ . }}" class="hover:brightness-130">
+            <img src="/img/i-web.svg" width="40" height="38" alt="Official website" srcset="">
+        </a>
+    {{ end }}
+    {{ with .beatportUrl }}
+        <a href="{{ . }}" class="hover:brightness-130">
+            <img src="/img/i-beatport.svg" width="46" height="46" alt="Beatport logo" srcset="">
+        </a>
+    {{ end }}
+    {{ with .spotifyUrl }}
+        <a href="{{ . }}" class="hover:brightness-130">
+            <img src="/img/i-spotify.svg" width="46" height="46" alt="Spotify logo" srcset="">
+        </a>
+    {{ end }}
+    {{ with .instaUrl }}
+        <a href="{{ . }}" class="hover:brightness-130">
+            <img src="/img/i-insta.svg" width="40" height="38" alt="Instagram logo" srcset="">
+        </a>
+    {{ end }}
+    {{ with .soundcloudUrl }}
+        <a href="{{ . }}" class="hover:brightness-130">
+            <img src="/img/i-soundcloud.svg" width="46" height="46" alt="Soundcloud logo" srcset="">
+        </a>
+    {{ end }}
+</div>
+{{ end }}

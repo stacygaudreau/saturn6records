@@ -1,4 +1,5 @@
 ---
 title: 'Artists'
-description: 'The trance artists of Saturn6 Records.'
 ---
+
+The artists with releases on Saturn6

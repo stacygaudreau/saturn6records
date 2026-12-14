@@ -1,10 +1,9 @@
-{{- /* a release's artist names, linked to their entry on the artists page if they have one.
-       once artists have their own pages, change the href to .RelPermalink */ -}}
-{{- range $i, $name := split . "," -}}
-  {{- $name = strings.TrimSpace $name -}}
-  {{- if $i }}, {{ end -}}
+{{- /* artist names (a list), separated by dots and linked to their own page if they have one.
+       usage: partial "artist_links.html" .Params.baseArtists, or (slice "Name") for one */ -}}
+{{- range $i, $name := . -}}
+  {{- if $i }} <span class="mx-1" aria-hidden="true">&middot;</span> {{ end -}}
   {{- with index (where (where site.Pages "Type" "artist") "Params.name" $name) 0 -}}
-    <a href="/artists/#{{ .File.ContentBaseName }}" class="hover:text-white hover:underline">{{ $name }}</a>
+    <a href="{{ .RelPermalink }}" class="hover:text-highlight transition-colors">{{ $name }}</a>
   {{- else -}}
     {{ $name }}
   {{- end -}}

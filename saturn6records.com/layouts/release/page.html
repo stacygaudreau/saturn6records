@@ -1,0 +1,101 @@
+{{ define "main" }}
+{{/*  same hero as the releases list, with the release's title in place of "Releases" and its cover
+      floating below it, where the illustration fades into the dark background  */}}
+<!-- RELEASE -->
+{{/*  side padding matches the contact form's up to tablet (with main's margin); from lg it's 0, lining up with
+      the more releases grid below (the contact form and socials are narrower there anyway)  */}}
+<article class="max-w-280 mx-auto px-4 sm:px-16 lg:px-0 flex flex-col items-center text-center">
+    {{/*  the release header, centred in the space between the nav and the cover: pt clears the visible nav
+          (the 32px logo's bottom edge: 12px/24px top offset + 5px + 32px). the space's min height keeps the cover
+          in the same place whether the header has one line or three; a taller header pushes it down, keeping
+          at least py above and below  */}}
+    {{/*  two-line headers (solo and collab: artists and track name) get about 20% less space around them  */}}
+    {{ $twoLines := in (slice "solo" "collab") (partial "release_case.html" .) }}
+    <div class="hero-scale pt-[49px] md:pt-[61px] w-full">
+        <div class="{{ cond $twoLines "min-h-85 md:min-h-74 lg:min-h-76 py-13" "min-h-100 md:min-h-84 py-16" }} flex flex-col justify-center items-center">
+            {{ partial "release_header.html" . }}
+        </div>
+    </div>
+    <!-- COVER IMAGE: its bottom margin sets the space to the listen button below (the same 48px as the button
+         to the description and the description to the date/type row) -->
+    <div class="mb-12 w-full max-w-110 flex flex-col items-start">
+        <div class="w-full shadow-sm-hard">
+            <div class="aspect-square bg-bg-3 relative">
+                {{ partial "coming_soon_badge.html" .Params.releaseDate }}
+                {{ partial "card_img.html" (dict "page" . "match" "images/cover*.*" "alt" (printf "%s album art" (partial "release_name.html" .)) "size" 880 "loading" "eager") }}
+            </div>
+        </div>
+    </div>
+    <!-- LISTEN -->
+    {{ with .Params.landingPageUrl }}
+        <div class="shadow-sm-hard">
+            <a href="{{ . }}" class="inline-block px-6 py-3 font-bold font-button text-2xl lg:text-3xl uppercase bg-highlight 
+                hover:bg-highlight-2 transition btn-trapezoid select-none">
+                Listen Now
+            </a>
+        </div>
+    {{ end }}
+    <!-- DESCRIPTION -->
+    <div class="dense-text max-w-180 text-2xl leading-[1.25] md:text-[2rem] md:leading-[1.3] tracking-[0.0125em] space-y-6 md:space-y-10 text-ink mt-12">
+        {{ .Content }}
+    </div>
+    <!-- RELEASE DATE/TYPE/CATALOGUE NUMBER -->
+    <div class="flex flex-wrap gap-x-8 gap-y-2 justify-center mt-12 text-2xl text-white">
+        <div class="flex gap-2 items-center">
+            <span class="font-bold">Release Date</span>
+            <span>{{ time.Format "2 Jan 2006" (time.AsTime .Params.releaseDate) }}</span>
+        </div>
+        <div class="flex gap-2 items-center">
+            <span class="font-bold">Type</span>
+            <span>{{ partial "release_type.html" . }}</span>
+        </div>
+        {{ with .Params.catalogNumber }}
+            <div class="flex gap-2 items-center">
+                <span class="font-bold">Catalogue No.</span>
+                <span>{{ . }}</span>
+            </div>
+        {{ end }}
+    </div>
+    {{/*  SECTIONS (tracklist, more releases) are spaced like follow & stream and submit demo / contact: 160px
+          from the content above to the heading's text (the content's mb-8 + the section's mt-16 + the heading's
+          64px of padding). the tracklist is the exception: it belongs with the release details, so it sits the
+          same 48px below them as the details sit from each other (its -mt-4 + the heading's 64px)  */}}
+    <!-- TRACKLIST: the list is as wide as its longest track (centred, text left-aligned). a release without one is a single, named after the release -->
+    <section class="w-full -mt-4 mb-8 flex flex-col items-center">
+        {{ partial "section_heading.html" "Tracklist" }}
+        <ol class="w-fit max-w-full mt-4 text-2xl text-gray-300">
+            {{ range $i, $track := (.Params.tracks | default (slice (partial "release_name.html" .))) }}
+                <li class="flex gap-4 px-4 py-2 border-b border-bg-5 text-left">
+                    <span class="text-highlight w-4 shrink-0">{{ add $i 1 }}</span>
+                    <span>{{ $track }}</span>
+                </li>
+            {{ end }}
+        </ol>
+    </section>
+</article>
+<!-- MORE RELEASES: ones sharing an artist (base, featured or remix) first, then the latest others -->
+{{ $artists := partial "release_all_artists.html" . }}
+{{ $same := slice }}
+{{ $others := slice }}
+{{ range where (where .Site.Pages "Type" "release") "RelPermalink" "ne" .RelPermalink }}
+    {{ if intersect $artists (partial "release_all_artists.html" .) }}
+        {{ $same = $same | append . }}
+    {{ else }}
+        {{ $others = $others | append . }}
+    {{ end }}
+{{ end }}
+{{ with first 3 ($same | append $others) }}
+    <section class="mt-16 max-w-280 mx-auto">
+        {{ partial "section_heading.html" "More Releases" }}
+        <div class="flex flex-wrap gap-8 sm:gap-10 items-start justify-center pt-8 pb-10">
+            {{ range . }}
+                {{ partial "release_tile.html" (dict "page" . "label" true) }}
+            {{ end }}
+        </div>
+        {{/*  the grid's padding sets the space above (to the heading): 32px, and below (to the button): 40px, a
+              little more so the button looks balanced. the button's mb-16 plus follow & stream's mt-8 and its
+              heading's 64px make the usual 160px to the next section  */}}
+        {{ partial "all_releases_btn.html" (dict "margin" "mb-16") }}
+    </section>
+{{ end }}
+{{ end }}

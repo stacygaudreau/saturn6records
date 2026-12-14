@@ -1,4 +1,5 @@
 ---
 title: 'Releases'
-description: 'Trance releases from Saturn6 Records.'
 ---
+
+Every trance music release from Saturn6

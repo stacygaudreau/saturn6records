@@ -3,12 +3,12 @@ type: 'release'
 date: '2026-12-12T00:00:00-00:00' # publish date
 draft: false
 releaseDate: '2026-12-21T00:00:00-00:00' # release date
-title: 'Open Your Eyes'
-artist: 'Jupiter Storm, LOANA' # artist(s)
-contrib: []     # list of contributing artists (if any)
-remix: false    # true if it is a remix
-remixArtist: '' # name of artist that was remixed
+title: 'Open Your Eyes' # track name
+baseArtists: ['Jupiter Storm'] # original artist(s)
+featuredArtist: 'LOANA' # featured artist, for a "featuring" release (shown as FEATURING <ARTIST>)
+remixArtist: '' # remix artist, for a remix (shown as <ARTIST> REMIX)
 releaseType: 'EP'      # single/EP/LP
+catalogNumber: 'SAT6-007' # catalogue number
 tracks: ['Open Your Eyes', 'Open Your Eyes (Extended Mix)']      # tracklist if not single
 landingPageUrl: 'https://to.jupiterstorm.net/oye'
 ---
